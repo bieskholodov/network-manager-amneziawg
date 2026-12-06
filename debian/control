@@ -28,8 +28,8 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
          linux-headers-arm64 [arm64],
          iproute2,
          bash
-Conflicts: amneziawg-tools
-Replaces: amneziawg-tools
+Conflicts: amneziawg-tools, amneziawg-dkms
+Replaces: amneziawg-tools, amneziawg-dkms
 Description: NetworkManager VPN plugin with bundled AmneziaWG runtime
  Adds an AmneziaWG VPN type to GNOME Settings and nm-connection-editor.
  Includes the AmneziaWG userspace tools and DKMS kernel-module source,
