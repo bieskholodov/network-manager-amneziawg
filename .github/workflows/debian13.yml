@@ -1,30 +1,54 @@
-name: Debian 13 packaging checks
+name: Build Debian 13 package
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  packaging:
+  build-deb:
     runs-on: ubuntu-latest
     container: debian:trixie
     steps:
-      - name: Install build tools
+      - name: Install build dependencies
         run: |
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            ca-certificates git build-essential cmake pkg-config debhelper devscripts \
-            libglib2.0-dev libnm-dev gettext
-      - name: Checkout repository
+            ca-certificates git cmake build-essential pkg-config gettext intltool \
+            libglib2.0-dev libnm-dev libgtk-3-dev libnma-dev libgtk-4-dev \
+            libnma-gtk4-dev file dpkg-dev
+
+      - name: Checkout packaging repository
         uses: actions/checkout@v4
-      - name: Check Debian metadata
+
+      - name: Fetch upstream source
         run: |
-          dpkg-parsechangelog
-          dpkg-checkbuilddeps || true
-      - name: Verify upstream is reachable
-        run: git ls-remote https://github.com/amnezia-vpn/network-manager-amneziawg.git HEAD
-      - name: Report scaffold status
+          set -eux
+          git clone --depth 1 https://github.com/amnezia-vpn/network-manager-amneziawg.git upstream
+
+      - name: Configure and build
+        working-directory: upstream
         run: |
-          echo "This repository currently contains packaging metadata only."
-          echo "A full package build requires reconciling the upstream source tree."
+          set -eux
+          cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCPACK_GENERATOR=DEB
+          cmake --build build --parallel "$(nproc)"
+          cd build
+          cpack -G DEB
+
+      - name: Inspect generated package
+        run: |
+          set -eux
+          find upstream/build -maxdepth 1 -type f -name '*.deb' -print -exec dpkg-deb --info {} \;
+          test -n "$(find upstream/build -maxdepth 1 -type f -name '*.deb' -print -quit)"
+
+      - name: Upload Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: network-manager-amneziawg-debian13
+          path: upstream/build/*.deb
+          if-no-files-found: error
+          retention-days: 14
