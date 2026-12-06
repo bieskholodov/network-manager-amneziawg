@@ -1,15 +1,11 @@
 #!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
 %:
-	dh $@
+	dh $@ --buildsystem=meson
 
 override_dh_auto_configure:
-	cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBEXECDIR=lib
-
-override_dh_auto_build:
-	cmake --build build
+	dh_auto_configure -- --libexecdir=libexec -Dgtk4=enabled -Dgtk3=enabled
 
 override_dh_auto_test:
-	ctest --test-dir build --output-on-failure
-
-override_dh_auto_install:
-	DESTDIR=debian/tmp cmake --install build --prefix /usr
+	dh_auto_test -- --suite unit --print-errorlogs

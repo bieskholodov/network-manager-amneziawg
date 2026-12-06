@@ -1,15 +1,25 @@
 Source: network-manager-amneziawg
 Section: net
 Priority: optional
-Maintainer: Local Project Maintainers
-Build-Depends: debhelper-compat (= 13), cmake, build-essential
+Maintainer: Project Maintainers <maintainers@example.invalid>
+Build-Depends: debhelper-compat (= 13),
+               meson (>= 0.63),
+               pkgconf,
+               gettext,
+               build-essential,
+               libglib2.0-dev (>= 2.74),
+               libnm-dev (>= 1.40),
+               libgtk-4-dev,
+               libgtk-3-dev
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
 
 Package: network-manager-amneziawg
-Architecture: any
-Depends: ${shlibs:Depends}, ${misc:Depends}, network-manager, nftables, iproute2
-Description: AmneziaWG NetworkManager integration prototype
- AmneziaWG VPN integration for NetworkManager on Debian 13 GNOME.
- . 
- The full NetworkManager VPN service and editor are not implemented yet.
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends}, network-manager (>= 1.40), amneziawg-tools, nftables, iproute2
+Recommends: amneziawg-dkms | amneziawg
+Suggests: network-manager-gnome
+Description: NetworkManager VPN plugin for AmneziaWG
+ Adds an AmneziaWG VPN type to GNOME Settings and nm-connection-editor,
+ supports importing AmneziaWG configuration files and IPv4/IPv6 tunnel
+ configuration. Requires the AmneziaWG kernel module and awg tools.

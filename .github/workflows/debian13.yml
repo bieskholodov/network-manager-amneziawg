@@ -19,6 +19,7 @@ jobs:
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             ca-certificates cmake debhelper build-essential python3 nftables \
+            meson pkgconf gettext libglib2.0-dev libnm-dev libgtk-4-dev libgtk-3-dev \
             shellcheck dpkg-dev
       - name: Checkout this repository
         uses: actions/checkout@v5
