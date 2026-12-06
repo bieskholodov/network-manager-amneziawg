@@ -9,7 +9,9 @@ command -v nft >/dev/null 2>&1 || die "nft command not found (install nftables)"
 case "${1:-}" in
   enable)
     need_root
-    [ "$#" -ge 3 ] && [ "$#" -le 5 ] || die "usage: $0 enable ENDPOINT_IP ENDPOINT_PORT [udp|tcp] [TUNNEL_IFACE]"
+    if [ "$#" -lt 3 ] || [ "$#" -gt 5 ]; then
+      die "usage: $0 enable ENDPOINT_IP ENDPOINT_PORT [udp|tcp] [TUNNEL_IFACE]"
+    fi
     endpoint=$2; port=$3; proto=${4:-udp}; tunnel=${5:-awg0}
     python3 - "$endpoint" "$port" <<'PY'
 import ipaddress, sys
@@ -20,7 +22,7 @@ if not 1 <= p <= 65535:
 PY
     case "$proto" in udp|tcp) ;; *) die "protocol must be udp or tcp";; esac
     case "$tunnel" in *[!a-zA-Z0-9_.:-]*|'') die "invalid tunnel interface";; esac
-    family=ip
+    family_expr=ip
     [ "$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_address(sys.argv[1]).version)' "$endpoint")" = 4 ] || family_expr=ip6
     # Dedicated table only; never flush or replace unrelated firewall rules.
     if nft list table inet "$TABLE" >/dev/null 2>&1; then
