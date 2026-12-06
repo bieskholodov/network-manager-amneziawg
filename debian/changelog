@@ -1,7 +1,9 @@
-network-manager-amneziawg (0.4.0-1) UNRELEASED; urgency=medium
+network-manager-amneziawg (0.4.1-1) UNRELEASED; urgency=medium
 
-  * Import the NetworkManager VPN service and GNOME connection editor.
-  * Add AmneziaWG configuration import/export and IPv4/IPv6 configuration.
-  * Build using Meson and run the upstream unit test suite.
+  * Make runtime requirements explicit so the VPN plugin, editor, AmneziaWG
+    tools, and kernel-module package are installed together.
+  * Remove the unnecessary nftables dependency; do not enable a Kill Switch.
+  * Publish only the installable binary package as the CI artifact, excluding
+    the separate debug-symbol package.
 
- -- Project Maintainers <maintainers@example.invalid>  Sun, 06 Dec 2026 18:30:00 +0000
+ -- Project Maintainers <maintainers@example.invalid>  Sun, 06 Dec 2026 20:00:00 +0000

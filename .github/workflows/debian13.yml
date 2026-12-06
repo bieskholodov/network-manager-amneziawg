@@ -18,7 +18,7 @@ jobs:
         run: |
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            ca-certificates debhelper build-essential python3 nftables \
+            ca-certificates debhelper build-essential python3 \
             shellcheck dpkg-dev meson pkgconf gettext libglib2.0-dev \
             libnm-dev libgtk-4-dev libgtk-3-dev check
       - name: Checkout this repository
@@ -33,14 +33,14 @@ jobs:
         run: |
           set -eux
           dpkg-buildpackage -us -uc -b
-          find .. -maxdepth 1 -type f -name '*.deb' -print
-          test -n "$(find .. -maxdepth 1 -type f -name '*.deb' -print -quit)"
           mkdir -p dist
-          cp ../*.deb dist/
+          find .. -maxdepth 1 -type f -name 'network-manager-amneziawg_[0-9]*_*.deb' -exec cp {} dist/ \;
+          test "$(find dist -maxdepth 1 -type f -name '*.deb' | wc -l)" -eq 1
+          dpkg-deb --info dist/*.deb
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
         with:
           name: network-manager-amneziawg-debian13
-          path: dist/*.deb
+          path: dist/network-manager-amneziawg_*.deb
           if-no-files-found: error
           retention-days: 14
