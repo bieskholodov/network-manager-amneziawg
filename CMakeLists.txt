@@ -6,7 +6,6 @@ include(CTest)
 
 install(PROGRAMS scripts/awg-killswitch
         DESTINATION ${CMAKE_INSTALL_LIBEXECDIR}/network-manager-amneziawg)
-install(FILES README.md DESTINATION ${CMAKE_INSTALL_DOCDIR})
 
 if(BUILD_TESTING)
   add_test(NAME killswitch-static
