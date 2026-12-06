@@ -1,4 +1,4 @@
-name: Debian 13 checks
+name: Debian 13 build and tests
 
 on:
   push:
@@ -10,32 +10,40 @@ permissions:
   contents: read
 
 jobs:
-  source-check:
+  build-deb:
     runs-on: ubuntu-latest
     container: debian:trixie
     steps:
-      - name: Install validation tools
+      - name: Install build dependencies
         run: |
           apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends             ca-certificates git build-essential cmake pkg-config             shellcheck nftables dpkg-dev
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates cmake debhelper build-essential python3 nftables \
+            shellcheck dpkg-dev
       - name: Checkout this repository
         uses: actions/checkout@v5
-      - name: Verify project files
+      - name: Run static tests
         run: |
           set -eux
-          test -f README.md
-          test -d debian
-          test -d tests
-          test -f debian/control
-          test -f debian/changelog
-          ! grep -R "git clone .*network-manager-amneziawg" .github/workflows
-      - name: Validate shell scripts
+          sh tests/test-killswitch-static.sh
+          sh -n scripts/awg-killswitch
+          shellcheck scripts/awg-killswitch tests/test-killswitch-static.sh
+      - name: Configure and test
         run: |
           set -eux
-          if find scripts -type f -name '*.sh' -print -quit | grep -q .; then
-            find scripts -type f -name '*.sh' -print0 | xargs -0 -r shellcheck
-          fi
-      - name: Report implementation status
+          cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBEXECDIR=lib
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+      - name: Build Debian package
         run: |
-          echo "::notice::Repository-owned plugin sources and a verified .deb build are not yet present."
-          echo "CI intentionally does not build a downloaded third-party source tree."
+          set -eux
+          dpkg-buildpackage -us -uc -b
+          find .. -maxdepth 1 -type f -name '*.deb' -print
+          test -n "$(find .. -maxdepth 1 -type f -name '*.deb' -print -quit)"
+      - name: Upload Debian package
+        uses: actions/upload-artifact@v4
+        with:
+          name: network-manager-amneziawg-debian13
+          path: ../*.deb
+          if-no-files-found: error
+          retention-days: 14
