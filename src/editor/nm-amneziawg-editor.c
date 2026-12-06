@@ -138,7 +138,8 @@ update_connection (NMVpnEditor *iface, NMConnection *connection, GError **error)
 		for (i = 0; i < n; i++) {
 			const char *v = nm_setting_vpn_get_data_item (self->orig, keys[i]);
 
-			if (is_field_key (keys[i]) || g_str_has_suffix (keys[i], "-flags"))
+			if (is_field_key (keys[i]) || g_str_equal (keys[i], "KillSwitch")
+			    || g_str_has_suffix (keys[i], "-flags"))
 				continue;
 			if (awg_key_is_secret (keys[i])) {
 				/* Stored in vpn.data by older versions: move it to the secrets. */
@@ -165,6 +166,9 @@ update_connection (NMVpnEditor *iface, NMConnection *connection, GError **error)
 			nm_setting_vpn_add_data_item (s_vpn, fields[i].key, v);
 	}
 
+	nm_setting_vpn_add_data_item (s_vpn, "KillSwitch",
+	    gtk_check_button_get_active (GTK_CHECK_BUTTON (self->killswitch_check)) ? "true" : "false");
+
 	nm_connection_add_setting (connection, NM_SETTING (s_vpn));
 	return TRUE;
 }
@@ -179,6 +183,12 @@ get_widget (NMVpnEditor *iface)
 /* The form and loading a connection into it */
 
 static void
+killswitch_toggled (GtkCheckButton *button, AwgEditor *self)
+{
+	g_signal_emit_by_name (self, "changed");
+}
+
+static void
 build_ui (AwgEditor *self)
 {
 	GtkWidget *outer, *stack, *switcher, *general, *iface_grid, *obfs, *obfs_note, *obfs_grid;
@@ -191,6 +201,16 @@ build_ui (AwgEditor *self)
 	add_fields (self, iface_grid, SEC_IFACE, NULL);
 	box_append (general, iface_grid);
 	box_append (general, build_peers (self));
+
+	/* Enabled by default to preserve the fail-closed behavior of existing builds. */
+	self->killswitch_check = gtk_check_button_new_with_label (
+	    _("Enable Kill Switch (block traffic outside VPN)"));
+	gtk_widget_set_tooltip_text (self->killswitch_check,
+	    _("When enabled, block network traffic if the VPN tunnel stops. If VPN activation fails, networking may remain blocked until recovery."));
+	gtk_check_button_set_active (GTK_CHECK_BUTTON (self->killswitch_check), TRUE);
+	g_signal_connect_object (self->killswitch_check, "toggled",
+	                         G_CALLBACK (killswitch_toggled), self, 0);
+	box_append (general, self->killswitch_check);
 
 	/* Obfuscation */
 	obfs = gtk_box_new (GTK_ORIENTATION_VERTICAL, 12);
@@ -243,6 +263,12 @@ fill_from_connection (AwgEditor *self, NMConnection *connection)
 		self->orig = NM_SETTING_VPN (nm_setting_duplicate (NM_SETTING (s_vpn)));
 		self->has_peer = nm_setting_vpn_get_data_item (s_vpn, AWG_KEY_PUBLIC_KEY)
 		                 || nm_setting_vpn_get_data_item (s_vpn, AWG_KEY_ENDPOINT);
+		{
+			const char *ks = nm_setting_vpn_get_data_item (s_vpn, "KillSwitch");
+			/* Missing means enabled for profiles created by older plugin builds. */
+			gtk_check_button_set_active (GTK_CHECK_BUTTON (self->killswitch_check),
+			    !ks || g_str_equal (ks, "true") || g_str_equal (ks, "yes") || g_str_equal (ks, "1"));
+		}
 
 		for (i = 0; i < N_FIELDS; i++) {
 			const char *v = awg_key_is_secret (fields[i].key)

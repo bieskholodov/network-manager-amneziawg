@@ -47,6 +47,7 @@ typedef struct {
 	GtkWidget *peer_row;
 	GtkWidget *peer_label;
 	GtkWidget *peer_popover;
+	GtkWidget *killswitch_check;
 } AwgEditor;
 
 /* editor-fields.c */

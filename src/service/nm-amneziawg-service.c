@@ -186,7 +186,8 @@ real_connect (NMVpnServicePlugin *base, NMConnection *connection, GError **error
 {
 	NMAwgPlugin *self = (NMAwgPlugin *) base;
 	NMSettingVpn *s_vpn = nm_connection_get_setting_vpn (connection);
-	const char *endpoint, *mtu_str;
+	const char *endpoint, *mtu_str, *killswitch;
+	gboolean enable_killswitch;
 	g_autofree char *endpoint_ip = NULL, *setconf = NULL, *ifname = NULL;
 	struct sockaddr_storage gw;
 	guint32 mtu = DEFAULT_MTU;
@@ -210,6 +211,10 @@ real_connect (NMVpnServicePlugin *base, NMConnection *connection, GError **error
 	}
 	endpoint = nm_setting_vpn_get_data_item (s_vpn, AWG_KEY_ENDPOINT);
 	mtu_str = nm_setting_vpn_get_data_item (s_vpn, AWG_KEY_MTU);
+	killswitch = nm_setting_vpn_get_data_item (s_vpn, "KillSwitch");
+	/* Backward compatibility: profiles without this key keep Kill Switch enabled. */
+	enable_killswitch = !killswitch || g_str_equal (killswitch, "true")
+	                    || g_str_equal (killswitch, "yes") || g_str_equal (killswitch, "1");
 	if (mtu_str)
 		mtu = (guint32) g_ascii_strtoull (mtu_str, NULL, 10); /* range checked above */
 
@@ -236,14 +241,18 @@ real_connect (NMVpnServicePlugin *base, NMConnection *connection, GError **error
 		return FALSE;
 	}
 
-	/* Install fail-closed rules before publishing routes to NetworkManager. */
-	if (!run_killswitch (TRUE, &gw, self->ifname, error)) {
-		reset_state (self);
-		return FALSE;
+	/* Install fail-closed rules before publishing routes when requested. */
+	if (enable_killswitch) {
+		if (!run_killswitch (TRUE, &gw, self->ifname, error)) {
+			reset_state (self);
+			return FALSE;
+		}
+		self->killswitch_active = TRUE;
+		g_message ("created %s, endpoint %s (Kill Switch active)", self->ifname, endpoint_ip);
+	} else {
+		g_message ("created %s, endpoint %s (Kill Switch disabled by connection setting)",
+		           self->ifname, endpoint_ip);
 	}
-	self->killswitch_active = TRUE;
-
-	g_message ("created %s, endpoint %s (Kill Switch active)", self->ifname, endpoint_ip);
 	/* Report config after the Connect() D-Bus call has returned. */
 	self->idle_id = g_idle_add (send_config_idle, self);
 	return TRUE;
