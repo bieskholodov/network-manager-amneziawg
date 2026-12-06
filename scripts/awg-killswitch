@@ -1,0 +1,59 @@
+#!/bin/sh
+# Fail-closed nftables kill switch for AmneziaWG.
+# Usage: awg-killswitch enable ENDPOINT_IP ENDPOINT_PORT [udp|tcp] [TUNNEL_IFACE]
+#        awg-killswitch disable|status
+set -eu
+
+TABLE="nm_awg_killswitch"
+FAMILY="inet"
+CHAIN="output"
+die() { echo "awg-killswitch: $*" >&2; exit 2; }
+need_root() { [ "$(id -u)" -eq 0 ] || die "run as root"; }
+command -v nft >/dev/null 2>&1 || die "nft command not found (install nftables)"
+
+case "${1:-}" in
+  enable)
+    need_root
+    [ "$#" -ge 3 ] && [ "$#" -le 5 ] || die "usage: $0 enable ENDPOINT_IP ENDPOINT_PORT [udp|tcp] [TUNNEL_IFACE]"
+    endpoint=$2
+    port=$3
+    proto=${4:-udp}
+    tunnel=${5:-awg0}
+    case "$endpoint" in *[!0-9a-fA-F:.]*) die "endpoint must be a literal IPv4/IPv6 address";; esac
+    case "$port" in ''|*[!0-9]*) die "invalid port";; esac
+    [ "$port" -ge 1 ] && [ "$port" -le 65535 ] || die "port out of range"
+    case "$proto" in udp|tcp) ;; *) die "protocol must be udp or tcp";; esac
+    case "$tunnel" in *[!a-zA-Z0-9_.:-]*|'') die "invalid tunnel interface";; esac
+    # Validate the address with Python's standard library before touching firewall state.
+    python3 - "$endpoint" <<'PY'
+import ipaddress, sys
+try: ipaddress.ip_address(sys.argv[1])
+except ValueError: sys.exit("invalid IP address")
+PY
+    # Build a dedicated table atomically: existing unrelated nftables tables remain untouched.
+    nft delete table "$FAMILY" "$TABLE" 2>/dev/null || true
+    nft -f - <<EOF
+table $FAMILY $TABLE {
+  chain $CHAIN {
+    type filter hook output priority -150; policy drop;
+    oifname "lo" accept
+    ct state established,related accept
+    oifname "$tunnel" accept
+    $([ "$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_address(sys.argv[1]).version)' "$endpoint")" = 4 ] && printf 'ip daddr' || printf 'ip6 daddr') $endpoint $proto dport $port accept
+  }
+}
+EOF
+    echo "Kill switch enabled. Only loopback, established traffic, $tunnel and VPN endpoint $endpoint:$port/$proto are allowed."
+    ;;
+  disable)
+    need_root
+    nft delete table "$FAMILY" "$TABLE" 2>/dev/null || true
+    echo "Kill switch table removed."
+    ;;
+  status)
+    nft list table "$FAMILY" "$TABLE"
+    ;;
+  *)
+    die "usage: $0 {enable ENDPOINT_IP ENDPOINT_PORT [udp|tcp] [TUNNEL_IFACE]|disable|status}"
+    ;;
+esac
