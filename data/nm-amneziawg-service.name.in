@@ -2,7 +2,7 @@
 name=amneziawg
 service=org.freedesktop.NetworkManager.amneziawg
 program=@LIBEXECDIR@/nm-amneziawg-service
-supports-multiple-connections=true
+supports-multiple-connections=false
 
 [libnm]
 plugin=libnm-vpn-plugin-amneziawg.so
