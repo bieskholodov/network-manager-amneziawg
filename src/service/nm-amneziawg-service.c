@@ -27,6 +27,7 @@ typedef struct {
 	char *ifname;
 	GVariant *config, *ip4, *ip6;
 	guint idle_id;
+	gboolean killswitch_active;
 } NMAwgPlugin;
 
 typedef struct {
