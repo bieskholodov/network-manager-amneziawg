@@ -24,6 +24,8 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
          network-manager (>= 1.40),
          network-manager-gnome,
          dkms,
+         linux-headers-amd64 [amd64],
+         linux-headers-arm64 [arm64],
          iproute2,
          bash
 Description: NetworkManager VPN plugin with bundled AmneziaWG runtime
