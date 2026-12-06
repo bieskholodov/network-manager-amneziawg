@@ -54,8 +54,9 @@ label_set_wrap (GtkWidget *label, gboolean wrap)
 static inline void
 widget_add_class (GtkWidget *widget, const char *name)
 {
+#if GTK_CHECK_VERSION(4, 0, 0)
 	gtk_widget_add_css_class (widget, name);
-#if !GTK_CHECK_VERSION(4, 0, 0)
+#else
 	gtk_style_context_add_class (gtk_widget_get_style_context (widget), name);
 #endif
 }
