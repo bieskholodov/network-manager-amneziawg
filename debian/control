@@ -16,10 +16,15 @@ Rules-Requires-Root: no
 
 Package: network-manager-amneziawg
 Architecture: linux-any
-Depends: ${shlibs:Depends}, ${misc:Depends}, network-manager (>= 1.40), amneziawg-tools, nftables, iproute2
-Recommends: amneziawg-dkms | amneziawg
-Suggests: network-manager-gnome
+Depends: ${shlibs:Depends}, ${misc:Depends},
+         network-manager (>= 1.40),
+         network-manager-gnome,
+         amneziawg-tools,
+         amneziawg-dkms | amneziawg,
+         iproute2
 Description: NetworkManager VPN plugin for AmneziaWG
  Adds an AmneziaWG VPN type to GNOME Settings and nm-connection-editor,
  supports importing AmneziaWG configuration files and IPv4/IPv6 tunnel
- configuration. Requires the AmneziaWG kernel module and awg tools.
+ configuration. Installs the VPN editor and its runtime dependencies so
+ users can create and manage VPN connections through NetworkManager without
+ creating a separate awg-quick systemd service for each connection.
