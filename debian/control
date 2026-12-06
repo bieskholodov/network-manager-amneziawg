@@ -3,6 +3,10 @@ Section: net
 Priority: optional
 Maintainer: Project Maintainers <maintainers@example.invalid>
 Build-Depends: debhelper-compat (= 13),
+               dh-dkms,
+               dkms,
+               curl,
+               ca-certificates,
                meson (>= 0.63),
                pkgconf,
                gettext,
@@ -19,12 +23,13 @@ Architecture: linux-any
 Depends: ${shlibs:Depends}, ${misc:Depends},
          network-manager (>= 1.40),
          network-manager-gnome,
-         amneziawg-tools,
-         amneziawg-dkms | amneziawg,
-         iproute2
-Description: NetworkManager VPN plugin for AmneziaWG
- Adds an AmneziaWG VPN type to GNOME Settings and nm-connection-editor,
- supports importing AmneziaWG configuration files and IPv4/IPv6 tunnel
- configuration. Installs the VPN editor and its runtime dependencies so
- users can create and manage VPN connections through NetworkManager without
- creating a separate awg-quick systemd service for each connection.
+         dkms,
+         linux-headers-amd64 [amd64],
+         linux-headers-arm64 [arm64],
+         iproute2,
+         bash
+Description: NetworkManager VPN plugin with bundled AmneziaWG runtime
+ Adds an AmneziaWG VPN type to GNOME Settings and nm-connection-editor.
+ Includes the AmneziaWG userspace tools and DKMS kernel-module source,
+ so users do not need to install the separate AmneziaWG packages.
+ Matching Linux kernel headers are still required to build the kernel module.

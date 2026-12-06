@@ -2,7 +2,7 @@ name: Debian 13 build and tests
 
 on:
   push:
-    branches: [main, debian13-no-killswitch]
+    branches: [main, debian13-no-killswitch, bundle-amneziawg-runtime]
   pull_request:
   workflow_dispatch:
 
@@ -18,7 +18,7 @@ jobs:
         run: |
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-            ca-certificates debhelper build-essential python3 \
+            ca-certificates curl dkms dh-dkms debhelper build-essential python3 \
             shellcheck dpkg-dev meson pkgconf gettext libglib2.0-dev \
             libnm-dev libgtk-4-dev libgtk-3-dev check
       - name: Checkout this repository
@@ -26,9 +26,8 @@ jobs:
       - name: Run static tests
         run: |
           set -eux
-          sh tests/test-killswitch-static.sh
-          sh -n scripts/awg-killswitch
-          shellcheck scripts/awg-killswitch tests/test-killswitch-static.sh
+          sh -n debian/build-amneziawg-runtime
+          shellcheck debian/build-amneziawg-runtime
       - name: Build and test Debian package
         run: |
           set -eux
@@ -37,6 +36,8 @@ jobs:
           find .. -maxdepth 1 -type f -name 'network-manager-amneziawg_[0-9]*_*.deb' -exec cp {} dist/ \;
           test "$(find dist -maxdepth 1 -type f -name '*.deb' | wc -l)" -eq 1
           dpkg-deb --info dist/*.deb
+          dpkg-deb --contents dist/*.deb | grep -E '/usr/bin/awg(-quick)?$'
+          dpkg-deb --contents dist/*.deb | grep -E '/usr/src/amneziawg-1.0.0/dkms.conf$'
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
         with:
