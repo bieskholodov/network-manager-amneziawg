@@ -33,7 +33,7 @@ jobs:
           set -eux
           dpkg-buildpackage -us -uc -b
           mkdir -p dist
-          find .. -maxdepth 1 -type f -name 'network-manager-amneziawg_[0-9]*_*.deb' -exec cp {} dist/ \\\;
+          find .. -maxdepth 1 -type f -name 'network-manager-amneziawg_[0-9]*_*.deb' -exec cp {} dist/ \;
           test "$(find dist -maxdepth 1 -type f -name '*.deb' | wc -l)" -eq 1
           dpkg-deb --info dist/*.deb
           dpkg-deb --contents dist/*.deb | grep -E '/usr/bin/awg(-quick)?$'
