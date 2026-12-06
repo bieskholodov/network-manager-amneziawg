@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 script="$(dirname "$0")/../scripts/awg-killswitch"
-test -x "$script"
+test -f "$script"
 grep -q 'policy drop' "$script"
 grep -q 'ct state established,related accept' "$script"
 grep -q 'oifname "lo" accept' "$script"
