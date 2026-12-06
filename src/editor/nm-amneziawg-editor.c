@@ -167,7 +167,7 @@ update_connection (NMVpnEditor *iface, NMConnection *connection, GError **error)
 	}
 
 	nm_setting_vpn_add_data_item (s_vpn, "KillSwitch",
-	    gtk_check_button_get_active (GTK_CHECK_BUTTON (self->killswitch_check)) ? "true" : "false");
+	    check_button_get_active (self->killswitch_check) ? "true" : "false");
 
 	nm_connection_add_setting (connection, NM_SETTING (s_vpn));
 	return TRUE;
@@ -207,7 +207,7 @@ build_ui (AwgEditor *self)
 	    _("Enable Kill Switch (block traffic outside VPN)"));
 	gtk_widget_set_tooltip_text (self->killswitch_check,
 	    _("When enabled, block network traffic if the VPN tunnel stops. If VPN activation fails, networking may remain blocked until recovery."));
-	gtk_check_button_set_active (GTK_CHECK_BUTTON (self->killswitch_check), TRUE);
+	check_button_set_active (self->killswitch_check, TRUE);
 	g_signal_connect_object (self->killswitch_check, "toggled",
 	                         G_CALLBACK (killswitch_toggled), self, 0);
 	box_append (general, self->killswitch_check);
@@ -266,7 +266,7 @@ fill_from_connection (AwgEditor *self, NMConnection *connection)
 		{
 			const char *ks = nm_setting_vpn_get_data_item (s_vpn, "KillSwitch");
 			/* Missing means enabled for profiles created by older plugin builds. */
-			gtk_check_button_set_active (GTK_CHECK_BUTTON (self->killswitch_check),
+			check_button_set_active (self->killswitch_check,
 			    !ks || g_str_equal (ks, "true") || g_str_equal (ks, "yes") || g_str_equal (ks, "1"));
 		}
 

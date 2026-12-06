@@ -8,6 +8,8 @@
 #include <gtk/gtk.h>
 
 #if GTK_CHECK_VERSION(4, 0, 0)
+#define check_button_get_active(b) gtk_check_button_get_active (GTK_CHECK_BUTTON (b))
+#define check_button_set_active(b, a) gtk_check_button_set_active (GTK_CHECK_BUTTON (b), a)
 #define entry_get_text(e)           gtk_editable_get_text (GTK_EDITABLE (e))
 #define entry_set_text(e, t)        gtk_editable_set_text (GTK_EDITABLE (e), t)
 #define entry_set_width_chars(e, n) gtk_editable_set_width_chars (GTK_EDITABLE (e), n)
@@ -22,6 +24,8 @@
 #define widget_add_class(w, c)      gtk_widget_add_css_class (w, c)
 #define widget_remove_class(w, c)   gtk_widget_remove_css_class (w, c)
 #else
+#define check_button_get_active(b) gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (b))
+#define check_button_set_active(b, a) gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (b), a)
 #define entry_get_text(e)           gtk_entry_get_text (GTK_ENTRY (e))
 #define entry_set_text(e, t)        gtk_entry_set_text (GTK_ENTRY (e), t)
 #define entry_set_width_chars(e, n) gtk_entry_set_width_chars (GTK_ENTRY (e), n)
