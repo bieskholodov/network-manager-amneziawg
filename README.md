@@ -1,86 +1,86 @@
-# NetworkManager AmneziaWG для Debian 13
+# NetworkManager AmneziaWG for Debian 13
 
-Плагин VPN для интеграции **AmneziaWG** с NetworkManager и GNOME в Debian 13 (Trixie). Репозиторий содержит исходники проекта, Debian packaging и CI-сборку пакета `.deb`.
+A VPN plugin that integrates **AmneziaWG** with NetworkManager and GNOME on Debian 13 (Trixie). This repository contains the project source code, Debian packaging, and CI workflow for building the `.deb` package.
 
-> **Статус:** пакет собирается в GitHub Actions. Перед использованием на основной системе проверяйте результат установки и подключение на своей конфигурации. Успешная CI-сборка сама по себе не гарантирует работу с каждым ядром, сервером или конфигурацией.
+> **Status:** The package builds successfully in GitHub Actions. Before using it on your main system, verify installation and connectivity with your own configuration. A successful CI build alone does not guarantee compatibility with every kernel, server, or configuration.
 
-## Возможности и состав пакета
+## Features and package contents
 
-- Интеграция VPN-типа AmneziaWG с NetworkManager / GNOME Settings.
-- Пользовательские инструменты AmneziaWG `awg` и `awg-quick` включены в пакет.
-- Исходники модуля ядра AmneziaWG размещаются в `/usr/src/amneziawg-1.0.0` и устанавливаются через DKMS.
-- Debian-пакет автоматически указывает необходимые зависимости NetworkManager, GNOME, DKMS и заголовков ядра для поддерживаемых архитектур.
-- CI проверяет сборку пакета и наличие включённых инструментов и DKMS-файлов.
+- Integrates the AmneziaWG VPN type with NetworkManager / GNOME Settings.
+- Bundles the AmneziaWG tools `awg` and `awg-quick`.
+- Installs AmneziaWG kernel-module source files in `/usr/src/amneziawg-1.0.0` for DKMS.
+- Declares the required NetworkManager, GNOME, DKMS, and kernel-header dependencies for supported architectures.
+- CI checks package build success and verifies that the bundled tools and DKMS files are present.
 
-Исходники AmneziaWG берутся из upstream-репозиториев по закреплённым commit SHA, чтобы сборки были воспроизводимее.
+AmneziaWG sources are taken from upstream repositories at pinned commit SHAs to make builds more reproducible.
 
-## Скачать пакет
+## Download the package
 
-1. Откройте страницу [GitHub Actions](https://github.com/bieskholodov/network-manager-amneziawg/actions/workflows/debian13.yml).
-2. Выберите последний успешный запуск **Debian 13 build and tests** для ветки `main`.
-3. В разделе **Artifacts** скачайте `network-manager-amneziawg-debian13` и распакуйте ZIP-архив — внутри находится файл `.deb`.
+1. Open the [GitHub Actions workflow](https://github.com/bieskholodov/network-manager-amneziawg/actions/workflows/debian13.yml).
+2. Select the latest successful **Debian 13 build and tests** run on the `main` branch.
+3. Under **Artifacts**, download `network-manager-amneziawg-debian13` and extract the ZIP archive. The `.deb` package is inside.
 
-Артефакты Actions временные и обычно доступны 14 дней. Если артефакт недоступен, откройте более свежую успешную сборку. Не используйте артефакт из старого запуска, если после него были исправления пакета.
+Actions artifacts are temporary and are typically available for 14 days. If an artifact is no longer available, open a newer successful run. Avoid using an artifact from an older run if the package has been fixed since then.
 
-## Установка на Debian 13 (Trixie)
+## Install on Debian 13 (Trixie)
 
-После скачивания и распаковки перейдите в каталог с файлом `.deb` и выполните:
+After downloading and extracting the archive, open a terminal in the directory containing the `.deb` file and run:
 
 ```sh
 sudo apt update
 sudo apt install ./network-manager-amneziawg_*_*.deb
 ```
 
-Если имя файла отличается, укажите фактическое имя пакета. `apt` установит доступные зависимости из настроенных репозиториев Debian.
+If the filename differs, replace the pattern with the actual package filename. `apt` will install available dependencies from your configured Debian repositories.
 
-Пакет включает собственные `awg` / `awg-quick` и исходники DKMS. Поэтому он объявляет `Conflicts` и `Replaces` для отдельных пакетов `amneziawg-tools` и `amneziawg-dkms`, которые содержат те же файлы. Если такие пакеты уже установлены, внимательно проверьте предложенный APT план перед подтверждением.
+The package bundles its own `awg` / `awg-quick` tools and DKMS source files. Therefore, it declares `Conflicts` and `Replaces` for the separate `amneziawg-tools` and `amneziawg-dkms` packages, which contain overlapping files. If either package is already installed, carefully review APT's proposed changes before confirming.
 
-Для сборки модуля DKMS требуются заголовки, соответствующие запущенному ядру. После установки проверьте статус:
+DKMS needs kernel headers matching the running kernel. After installation, check the status:
 
 ```sh
 uname -r
 dkms status
 ```
 
-При ошибке сборки модуля проверьте наличие подходящих заголовков ядра и журнал сборки DKMS.
+If the module build fails, check that the appropriate kernel headers are installed and review the DKMS build log.
 
-## Настройка VPN
+## Configure the VPN
 
-1. Убедитесь, что пакет установлен и NetworkManager работает.
-2. Откройте **Настройки → Сеть → VPN** (или редактор соединений NetworkManager).
-3. Добавьте соединение AmneziaWG, если соответствующий тип доступен.
-4. Импортируйте файл конфигурации `.conf`, если этот вариант доступен в установленной версии редактора, либо создайте соединение через интерфейс.
-5. Активируйте соединение и проверьте маршруты и внешний IP.
+1. Make sure the package is installed and NetworkManager is running.
+2. Open **Settings → Network → VPN** (or the NetworkManager connection editor).
+3. Add an AmneziaWG connection if the connection type is available.
+4. Import a `.conf` configuration file if the installed editor version offers that option, or create the connection through the interface.
+5. Activate the connection and check your routes and public IP address.
 
-Поддержка конкретных параметров зависит от конфигурации клиента и сервера. Не публикуйте конфигурационные файлы: они могут содержать приватный ключ и другие секреты.
+Support for specific options depends on the client and server configuration. Do not publish configuration files: they may contain a private key and other secrets.
 
-## Проверка IPv4 и IPv6
+## Check IPv4 and IPv6
 
-Для проверки маршрутов:
+Check the routes with:
 
 ```sh
 ip -4 route get 1.1.1.1
 ip -6 route get 2606:4700:4700::1111
 ```
 
-Для проверки внешнего адреса:
+Check the public IP addresses with:
 
 ```sh
 curl -4 --max-time 10 https://api.ipify.org
 curl -6 --max-time 10 https://api6.ipify.org
 ```
 
-Для полного туннеля в конфигурации обычно нужны маршруты `0.0.0.0/0` и `::/0`. Для рабочего IPv6 недостаточно добавить маршрут на клиенте: сервер VPN и его сетевой выход также должны поддерживать IPv6. Если IPv6 недоступен у VPN-сервера, результат проверки `curl -6` может быть неуспешным.
+For a full tunnel, the configuration usually needs the routes `0.0.0.0/0` and `::/0`. Adding an IPv6 route on the client is not enough for IPv6 connectivity: the VPN server and its network connection must also support IPv6. If the VPN server has no IPv6 connectivity, `curl -6` may fail.
 
-## Kill Switch и безопасность
+## Kill Switch and security
 
-**Kill Switch в текущем пакете не включён.** Не считайте прямой трафик заблокированным при отключении VPN. Если требуется защита от утечек, используйте отдельно проверенное решение firewall и сначала протестируйте его локально: некорректные правила могут лишить систему сетевого доступа.
+**The Kill Switch is not enabled in the current package.** Do not assume that direct traffic is blocked when the VPN disconnects. If leak protection is required, use a separately verified firewall solution and test it locally first: incorrect rules can cut off network access.
 
-Перед использованием на важной системе проверьте подключение, IPv4/IPv6 и поведение после разрыва VPN. Не вводите приватные ключи в публичные issue и логи CI.
+Before relying on the package on an important system, test connectivity, IPv4/IPv6 routing, and behavior when the VPN connection drops. Never put private keys in public issues or CI logs.
 
-## Сборка из исходников
+## Build from source
 
-CI выполняет сборку в контейнере Debian Trixie. Для локальной сборки на Debian 13 установите инструменты сборки:
+CI builds the package in a Debian Trixie environment. To build locally on Debian 13, install the build tools:
 
 ```sh
 sudo apt update
@@ -89,7 +89,7 @@ sudo apt install build-essential debhelper devscripts dkms dh-dkms \
   libgtk-4-dev libgtk-3-dev check shellcheck
 ```
 
-Затем клонируйте репозиторий и соберите пакет:
+Then clone the repository and build the package:
 
 ```sh
 git clone https://github.com/bieskholodov/network-manager-amneziawg.git
@@ -97,19 +97,19 @@ cd network-manager-amneziawg
 dpkg-buildpackage -us -uc -b
 ```
 
-Готовый `.deb` будет создан в родительском каталоге. Сборка загружает закреплённые исходники upstream AmneziaWG, поэтому для неё нужен доступ к сети.
+The resulting `.deb` will be created in the parent directory. The build downloads pinned upstream AmneziaWG sources, so network access is required.
 
-## CI и тесты
+## CI and tests
 
 Workflow: [Debian 13 build and tests](https://github.com/bieskholodov/network-manager-amneziawg/actions/workflows/debian13.yml).
 
-Workflow собирает Debian-пакет, выполняет проверки скриптов и проверяет наличие `awg`, `awg-quick` и DKMS-исходников в пакете. Это не заменяет тестирование установки и реального VPN-подключения на чистой системе.
+The workflow builds the Debian package, runs script checks, and verifies that `awg`, `awg-quick`, and the DKMS source files are included. This does not replace testing installation and an actual VPN connection on a clean system.
 
-## Используемые upstream-проекты
+## Upstream projects
 
 - [AmneziaWG tools](https://github.com/amnezia-vpn/amneziawg-tools)
 - [AmneziaWG Linux kernel module](https://github.com/amnezia-vpn/amneziawg-linux-kernel-module)
 
-## Лицензия
+## License
 
-См. файл [LICENSE](LICENSE) в этом репозитории. Для включённых компонентов AmneziaWG также сохраняются соответствующие upstream-лицензии в пакете.
+See the [LICENSE](LICENSE) file in this repository. The corresponding upstream licenses for bundled AmneziaWG components are also preserved in the package.
