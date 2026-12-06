@@ -53,6 +53,65 @@ reset_state (NMAwgPlugin *self)
 
 /*****************************************************************************/
 
+/* Install the firewall before NetworkManager receives VPN routes. */
+static gboolean
+run_killswitch (gboolean enable, const struct sockaddr_storage *gw,
+                const char *ifname, GError **error)
+{
+    g_autofree char *address = NULL, *port = NULL;
+    g_autofree char *stdout_text = NULL, *stderr_text = NULL;
+    char address_buf[INET6_ADDRSTRLEN];
+    char port_buf[6];
+    int status = 0;
+    char *argv_enable[7];
+    char *argv_disable[] = {
+        "/usr/libexec/network-manager-amneziawg/awg-killswitch", "disable", NULL
+    };
+
+    if (!enable) {
+        if (!g_spawn_sync (NULL, argv_disable, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL,
+                           &stdout_text, &stderr_text, &status, error))
+            return FALSE;
+        return g_spawn_check_wait_status (status, error);
+    }
+
+    if (gw->ss_family == AF_INET) {
+        const struct sockaddr_in *sin = (const struct sockaddr_in *) gw;
+        if (!inet_ntop (AF_INET, &sin->sin_addr, address_buf, sizeof (address_buf)))
+            goto bad_address;
+        g_snprintf (port_buf, sizeof (port_buf), "%u", ntohs (sin->sin_port));
+    } else if (gw->ss_family == AF_INET6) {
+        const struct sockaddr_in6 *sin6 = (const struct sockaddr_in6 *) gw;
+        if (!inet_ntop (AF_INET6, &sin6->sin6_addr, address_buf, sizeof (address_buf)))
+            goto bad_address;
+        g_snprintf (port_buf, sizeof (port_buf), "%u", ntohs (sin6->sin6_port));
+    } else {
+        g_set_error (error, NM_VPN_PLUGIN_ERROR, NM_VPN_PLUGIN_ERROR_LAUNCH_FAILED,
+                     "unsupported VPN endpoint address family");
+        return FALSE;
+    }
+
+    address = g_strdup (address_buf);
+    port = g_strdup (port_buf);
+    argv_enable[0] = "/usr/libexec/network-manager-amneziawg/awg-killswitch";
+    argv_enable[1] = "enable";
+    argv_enable[2] = address;
+    argv_enable[3] = port;
+    argv_enable[4] = "udp";
+    argv_enable[5] = (char *) ifname;
+    argv_enable[6] = NULL;
+    if (!g_spawn_sync (NULL, argv_enable, NULL, G_SPAWN_SEARCH_PATH, NULL, NULL,
+                       &stdout_text, &stderr_text, &status, error))
+        return FALSE;
+    return g_spawn_check_wait_status (status, error);
+
+bad_address:
+    g_set_error (error, NM_VPN_PLUGIN_ERROR, NM_VPN_PLUGIN_ERROR_LAUNCH_FAILED,
+                 "cannot format VPN endpoint address");
+    return FALSE;
+}
+/*****************************************************************************/
+
 static gboolean
 resolve_endpoint (const char *endpoint, struct sockaddr_storage *out_sa, char **out_str, GError **error)
 {
