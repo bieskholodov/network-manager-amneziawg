@@ -3,6 +3,7 @@ Section: net
 Priority: optional
 Maintainer: Project Maintainers <maintainers@example.invalid>
 Build-Depends: debhelper-compat (= 13),
+               dh-dkms,
                dkms,
                curl,
                ca-certificates,
