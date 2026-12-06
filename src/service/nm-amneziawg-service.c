@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  *
  * NetworkManager VPN service for AmneziaWG.
+ * Modified 2026-12-06 by the Debian 13 integration branch: install the
+ * fail-closed nftables Kill Switch before publishing VPN routes.
  *
  * NetworkManager starts this program (as root) when an AmneziaWG VPN
  * connection is activated. It creates an `amneziawg` kernel interface,
