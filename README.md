@@ -15,7 +15,7 @@ The plugin implementation is derived from https://github.com/MadeFrost/network-m
 
 ## Important status / safety
 
-This is the integration branch, not a certified production release. In particular, the Kill Switch helper is currently an explicit administrative command; automatic lifecycle integration with NetworkManager (enable before traffic can escape, keep the policy on service crash, and safely disable on intentional disconnect) still needs to be completed and tested. Do not treat the Kill Switch as automatically active just because the plugin is installed.
+This is an integration branch, not a certified production release. The VPN service now invokes the Kill Switch helper before publishing VPN routes to NetworkManager, keeps the firewall policy if the service crashes (fail closed), and removes it on an intentional disconnect. This lifecycle has not yet been validated on a real Debian 13 desktop, so treat the first activation as a controlled test and keep local console access available.
 
 The plugin also cannot manufacture IPv6 connectivity on the VPN server. For working IPv6, the server must route/forward IPv6 for the client prefix and have suitable upstream connectivity. If the server does not provide IPv6, a full-tunnel client must fail closed for IPv6 rather than silently use the physical network.
 
@@ -52,7 +52,7 @@ The public IPv4/IPv6 addresses should match the VPN exit. Also test IPv6 while t
 
 ## Kill Switch helper
 
-The current helper is deliberately opt-in and requires root. Its interface is:
+The helper is invoked by the VPN service and can also be used manually for recovery. It requires root. Its interface is:
 
 ```sh
 sudo /usr/libexec/network-manager-amneziawg/awg-killswitch enable ENDPOINT_IP ENDPOINT_PORT udp TUNNEL_IFACE
@@ -60,7 +60,7 @@ sudo /usr/libexec/network-manager-amneziawg/awg-killswitch status
 sudo /usr/libexec/network-manager-amneziawg/awg-killswitch disable
 ```
 
-**Caution:** enabling a default-drop output policy can cut off all non-VPN traffic, including network administration sessions. Only enable it locally after confirming the endpoint IP/port and tunnel interface. The current helper does not yet discover the endpoint automatically or bind its lifecycle to the NetworkManager connection.
+**Caution:** while the VPN is active, a default-drop output policy can cut off all non-VPN traffic, including network administration sessions. The service resolves the endpoint and installs the policy before it publishes VPN routes. If the service crashes or activation fails after the rules are installed, the policy may remain in place intentionally; restore ordinary networking with the helper's disable command from a local console.
 
 ## Upstream
 
