@@ -19,31 +19,41 @@ jobs:
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
             ca-certificates git cmake build-essential pkg-config gettext intltool \
-            libglib2.0-dev libnm-dev libgtk-3-dev libnma-dev libgtk-4-dev \
-            libnma-gtk4-dev file dpkg-dev
+            libglib2.0-dev libnm-dev libgtk-3-dev libnma-dev \
+            libgtk-4-dev libnma-gtk4-dev file dpkg-dev
 
       - name: Checkout packaging repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Fetch upstream source
         run: |
           set -eux
-          git clone --depth 1 https://github.com/amnezia-vpn/network-manager-amneziawg.git upstream
+          git clone --depth 1 https://github.com/vovochka404/network-manager-amneziawg.git upstream
+          test -f upstream/CMakeLists.txt
 
       - name: Configure and build
-        working-directory: upstream
         run: |
           set -eux
-          cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCPACK_GENERATOR=DEB
-          cmake --build build --parallel "$(nproc)"
-          cd build
+          cmake -S upstream -B upstream/build \
+            -DCMAKE_INSTALL_PREFIX=/usr \
+            -DWITH_GTK3=ON -DWITH_GTK4=ON
+          cmake --build upstream/build --parallel "$(nproc)"
+          cmake --install upstream/build --prefix /usr --component Unspecified || true
+          cd upstream/build
           cpack -G DEB
 
       - name: Inspect generated package
         run: |
           set -eux
-          find upstream/build -maxdepth 1 -type f -name '*.deb' -print -exec dpkg-deb --info {} \;
-          test -n "$(find upstream/build -maxdepth 1 -type f -name '*.deb' -print -quit)"
+          packages="$(find upstream/build -maxdepth 1 -type f -name '*.deb' -print)"
+          test -n "$packages"
+          printf '%s\n' "$packages"
+          while IFS= read -r package; do
+            dpkg-deb --info "$package"
+            dpkg-deb --contents "$package"
+          done <<EOF
+          $packages
+          EOF
 
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
