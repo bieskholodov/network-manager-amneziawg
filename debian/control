@@ -1,0 +1,27 @@
+Source: network-manager-amneziawg
+Section: net
+Priority: optional
+Maintainer: Project Maintainers <maintainers@example.invalid>
+Build-Depends:
+ debhelper-compat (= 13),
+ cmake,
+ pkg-config,
+ gettext,
+ libglib2.0-dev,
+ libnm-dev
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: network-manager-amneziawg
+Architecture: any
+Depends:
+ ${shlibs:Depends},
+ ${misc:Depends},
+ network-manager,
+ amneziawg-tools
+Description: NetworkManager integration for AmneziaWG
+ NetworkManager integration for managing AmneziaWG VPN connections
+ on Debian systems with GNOME.
+ .
+ This is an initial packaging scaffold and must be validated against
+ the selected upstream source before production use.
