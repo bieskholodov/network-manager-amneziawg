@@ -21,19 +21,36 @@ PY
     case "$proto" in udp|tcp) ;; *) die "protocol must be udp or tcp";; esac
     case "$tunnel" in *[!a-zA-Z0-9_.:-]*|'') die "invalid tunnel interface";; esac
     family=ip
-    [ "$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_address(sys.argv[1]).version)' "$endpoint")" = 4 ] || family=ip6
+    [ "$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_address(sys.argv[1]).version)' "$endpoint")" = 4 ] || family_expr=ip6
     # Dedicated table only; never flush or replace unrelated firewall rules.
-    nft delete table inet "$TABLE" 2>/dev/null || true
-    nft -f - <<EOF
+    if nft list table inet "$TABLE" >/dev/null 2>&1; then
+      nft -f - <<EOF
+delete table inet $TABLE
 table inet $TABLE {
   chain output {
     type filter hook output priority -150; policy drop;
     oifname "lo" accept
     oifname "$tunnel" accept
-    $family daddr $endpoint $proto dport $port accept
+    ip6 nexthdr icmpv6 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit } accept
+    udp dport { 67, 546, 547 } accept
+    $family_expr daddr $endpoint $proto dport $port accept
   }
 }
 EOF
+    else
+      nft -f - <<EOF
+table inet $TABLE {
+  chain output {
+    type filter hook output priority -150; policy drop;
+    oifname "lo" accept
+    oifname "$tunnel" accept
+    ip6 nexthdr icmpv6 icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, nd-router-solicit } accept
+    udp dport { 67, 546, 547 } accept
+    $family_expr daddr $endpoint $proto dport $port accept
+  }
+}
+EOF
+    fi
     echo "Kill switch enabled for $endpoint:$port/$proto via $tunnel"
     ;;
   disable)
