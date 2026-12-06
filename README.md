@@ -1,66 +1,36 @@
-# NetworkManager AmneziaWG for Debian 13
+# NetworkManager AmneziaWG — Debian 13
 
-An integration project for using AmneziaWG connections through NetworkManager on Debian 13 (Trixie) with GNOME.
+Проект для Debian 13 (Trixie) и GNOME: интеграция AmneziaWG в NetworkManager, полный туннель IPv4/IPv6, защита от утечек и сборка `.deb`.
 
-> **Status: initial packaging scaffold.** This repository does not yet contain a completed plugin implementation or a verified Debian package. The upstream project is the implementation baseline. IPv4/IPv6 routing and disconnect protection must be validated on a real Debian 13 system before production use.
+## Текущий статус
 
-## Goals
+Это самостоятельный репозиторий разработки. CI не должен скачивать и собирать сторонний репозиторий вместо исходников проекта. На текущем этапе исходная реализация NetworkManager VPN service/editor ещё не импортирована в этот репозиторий, поэтому полноценный плагин и готовый `.deb` пока не заявляются.
 
-- Integrate AmneziaWG connections with NetworkManager and GNOME Settings.
-- Route IPv4 and IPv6 traffic through the tunnel.
-- Implement a fail-closed kill switch to prevent physical-interface leaks when VPN is disconnected.
-- Build and validate a Debian .deb package.
-- Run checks in GitHub Actions.
+## Цели
 
-## Upstream
+- Плагин VPN service для NetworkManager и редактор соединений для GNOME Settings.
+- Импорт/экспорт конфигурации AmneziaWG.
+- Полный туннель IPv4 и IPv6; корректная обработка отсутствующего IPv6 на сервере.
+- Kill Switch, который закрывает прямой IPv4/IPv6-трафик при активной VPN-политике, разрешая только транспорт до VPN endpoint и трафик через туннель.
+- Автоматические тесты и сборка Debian-пакета.
 
-Implementation baseline: https://github.com/amnezia-vpn/network-manager-amneziawg
+## Архитектура Kill Switch
 
-Review the upstream README and licensing before building. This repository is a Debian packaging and validation scaffold; it does not claim that the upstream code has already been copied or modified here.
+Kill Switch нельзя считать работающим, пока его жизненный цикл не связан с NetworkManager (активация, деактивация, reconnect, падение сервиса и загрузка системы) и не проверены пакеты на физическом интерфейсе. Firewall-правила нельзя включать вслепую: неверные правила могут оборвать SSH или лишить машину сети.
 
-## Build prerequisites
+## Проверка IPv4/IPv6
 
-On Debian 13, install common build tools:
+После реализации VPN-подключения проверять:
 
-    sudo apt update
-    sudo apt install -y git build-essential cmake pkg-config debhelper devscripts libglib2.0-dev libnm-dev gettext
+```sh
+ip -4 route get 1.1.1.1
+ip -6 route get 2606:4700:4700::1111
+curl -4 --max-time 10 https://api.ipify.org
+curl -6 --max-time 10 https://api6.ipify.org
+```
 
-Clone the upstream project and follow its current build instructions:
+В VPN-конфигурации полного туннеля должны быть маршруты `0.0.0.0/0` и `::/0`. IPv6 должен быть также настроен на сервере: клиентский маршрут сам по себе не создаёт IPv6-маршрутизацию на сервере.
 
-    git clone https://github.com/amnezia-vpn/network-manager-amneziawg.git
-    cd network-manager-amneziawg
+## Разработка
 
-The exact build dependencies and CMake options may change upstream. This scaffold alone does not yet produce an installable package.
-
-## Importing a connection
-
-After the plugin and AmneziaWG tools/module are installed, the upstream version may support importing with:
-
-    nmcli connection import type amneziawg file /path/to/client.conf
-
-Then inspect the connection in GNOME Settings → Network → VPN.
-
-## IPv4 and IPv6 validation
-
-For full tunnel routing, the peer should allow both families:
-
-    AllowedIPs = 0.0.0.0/0, ::/0
-
-Check routes and public addresses while connected:
-
-    ip -4 route get 1.1.1.1
-    ip -6 route get 2606:4700:4700::1111
-    curl -4 --max-time 10 https://api.ipify.org
-    curl -6 --max-time 10 https://api6.ipify.org
-
-A private IPv6 address on the tunnel alone does not prove IPv6 internet traffic exits through the VPN. Confirm the public IPv6 address and server-side IPv6 forwarding/routing.
-
-## Kill switch — important
-
-**The kill switch is not implemented in this initial scaffold. Do not treat this project as leak-proof.** A correct implementation must cover IPv4, IPv6, DNS, reconnects, NetworkManager restarts and boot-time behavior, while allowing only the VPN endpoint's transport traffic outside the tunnel. Test packet captures on the physical interface during disconnect and reconnect. Do not enable untested persistent firewall rules on a remote machine.
-
-## Package status
-
-The debian/ directory contains initial packaging metadata only. A successful .deb build and installation test have not been confirmed. Packaging must be reconciled with the actual upstream source layout and build targets.
-
-See tests/README.md for the manual validation plan. Do not publish a release until the package builds and all IPv4/IPv6 and kill-switch tests pass on Debian 13.
+Исходники, сборка и тесты должны храниться и запускаться из этого репозитория. CI не клонирует сторонний проект на этапе сборки. До появления исходного кода плагина workflow должен явно сообщать о незавершённой реализации, а не выдавать сторонний пакет за результат этого проекта.
