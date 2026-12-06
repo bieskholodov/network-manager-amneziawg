@@ -1,15 +1,9 @@
 #!/usr/bin/make -f
 %:
-	dh $@
+	dh $@ --buildsystem=cmake --builddirectory=build
 
 override_dh_auto_configure:
-	cmake -S . -B build -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_LIBEXECDIR=lib
-
-override_dh_auto_build:
-	cmake --build build
+	dh_auto_configure -- -DWITH_GTK3=ON -DWITH_GTK4=ON -DCMAKE_INSTALL_PREFIX=/usr
 
 override_dh_auto_test:
-	ctest --test-dir build --output-on-failure
-
-override_dh_auto_install:
-	DESTDIR=debian/tmp cmake --install build --prefix /usr
+	dh_auto_test --no-parallel

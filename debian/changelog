@@ -1,6 +1,8 @@
-network-manager-amneziawg (0.1.0-1) UNRELEASED; urgency=medium
+network-manager-amneziawg (0.2.0-1) unstable; urgency=medium
 
-  * Add initial Debian packaging scaffold for Debian 13.
-  * Add CI workflow and manual IPv4/IPv6 and kill-switch test plan.
+  * Import the upstream NetworkManager VPN service, editor and AmneziaWG
+    netlink implementation.
+  * Build GTK 3 and GTK 4 connection editors for desktop integration.
+  * Enable Debian package build and upstream configuration/netlink tests.
 
- -- Project Maintainers <maintainers@example.invalid>  Sun, 06 Dec 2026 10:00:00 +0000
+ -- Vladimir Kholodov <bieskholodov@users.noreply.github.com>  Sun, 06 Dec 2026 18:30:00 +0200

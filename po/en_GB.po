@@ -1,0 +1,441 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: network-manager-amneziawg master\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-03-29 21:50+1000\n"
+"PO-Revision-Date: 2012-09-23 01:34-0400\n"
+"Language-Team: LLM auto translation\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Virtaal 0.7.1\n"
+"X-Project-Style: gnome\n"
+
+#: properties/nm-amneziawg-editor-plugin.c:70
+msgid "Unknown AmneziaWG file extension"
+msgstr "Unknown AmneziaWG file extension"
+
+#: properties/nm-amneziawg-editor-plugin.c:79
+msgid "Failed to parse AmneziaWG config file"
+msgstr "Failed to parse AmneziaWG config file"
+
+#: properties/nm-amneziawg-editor.c:272
+msgid "H1-H4 magic header ranges must not overlap"
+msgstr "H1-H4 magic header ranges must not overlap"
+
+#: properties/nm-amneziawg-editor.c:285
+msgid "JMax must be greater than or equal to JMin"
+msgstr "JMax must be greater than or equal to JMin"
+
+#: properties/nm-amneziawg-editor.c:725
+msgid "Public key is required and must be valid base64\n"
+msgstr "Public key is required and must be valid base64\n"
+
+#: properties/nm-amneziawg-editor.c:729
+msgid "Endpoint is required and must be valid (host:port)"
+msgstr "Endpoint is required and must be valid (host:port)"
+
+#: properties/nm-amneziawg-editor.c:734
+msgid "Allowed IPs must be valid subnets (e.g., 10.0.0.0/24)"
+msgstr "Allowed IPs must be valid subnets (e.g., 10.0.0.0/24)"
+
+#: properties/nm-amneziawg-editor.c:740
+msgid "Preshared key must be valid base64 or empty"
+msgstr "Preshared key must be valid base64 or empty"
+
+#: properties/nm-amneziawg-editor.c:1060 properties/nm-amneziawg-editor.c:1073
+#, c-format
+msgid "Delete peer \"%s\"?"
+msgstr "Delete peer \"%s\"?"
+
+#: properties/nm-amneziawg-editor.c:1245
+msgid "Peer"
+msgstr "Peer"
+
+#: properties/nm-amneziawg-editor.c:1543
+msgid "Could not create amneziawg object"
+msgstr "Could not create amneziawg object"
+
+#: properties/nm-amneziawg-editor.c:1562
+msgid "could not load UI widget"
+msgstr "could not load UI widget"
+
+#: src/nm-amneziawg-service.c:479 src/nm-amneziawg-service.c:480
+msgid "Private key is required"
+msgstr "Private key is required"
+
+#: shared/nm-utils/nm-shared-utils.c:615
+#, c-format
+msgid "object class '%s' has no property named '%s'"
+msgstr "object class '%s' has no property named '%s'"
+
+#: shared/nm-utils/nm-shared-utils.c:622
+#, c-format
+msgid "property '%s' of object class '%s' is not writable"
+msgstr "property '%s' of object class '%s' is not writable"
+
+#: shared/nm-utils/nm-shared-utils.c:629
+#, c-format
+msgid ""
+"construct property \"%s\" for object '%s' can't be set after construction"
+msgstr ""
+"construct property \"%s\" for object '%s' can't be set after construction"
+
+#: shared/nm-utils/nm-shared-utils.c:637
+#, c-format
+msgid "'%s::%s' is not a valid property name; '%s' is not a GObject subtype"
+msgstr "'%s::%s' is not a valid property name; '%s' is not a GObject subtype"
+
+#: shared/nm-utils/nm-shared-utils.c:646
+#, c-format
+msgid "unable to set property '%s' of type '%s' from value of type '%s'"
+msgstr "unable to set property '%s' of type '%s' from value of type '%s'"
+
+#: shared/nm-utils/nm-shared-utils.c:656
+#, c-format
+msgid ""
+"value \"%s\" of type '%s' is invalid or out of range for property '%s' of "
+"type '%s'"
+msgstr ""
+"value \"%s\" of type '%s' is invalid or out of range for property '%s' of "
+"type '%s'"
+
+#: shared/nm-utils/nm-vpn-plugin-utils.c:80
+#, c-format
+msgid "missing plugin file \"%s\""
+msgstr "missing plugin file \"%s\""
+
+#: shared/nm-utils/nm-vpn-plugin-utils.c:86
+#, c-format
+msgid "cannot load editor plugin: %s"
+msgstr "cannot load editor plugin: %s"
+
+#: shared/nm-utils/nm-vpn-plugin-utils.c:95
+#, c-format
+msgid "cannot load factory %s from plugin: %s"
+msgstr "cannot load factory %s from plugin: %s"
+
+#: shared/nm-utils/nm-vpn-plugin-utils.c:121
+msgid "unknown error creating editor instance"
+msgstr "unknown error creating editor instance"
+
+#: properties/nm-amneziawg-dialog.ui:33
+msgid "Edit AmneziaWG Peer"
+msgstr "Edit AmneziaWG Peer"
+
+#: properties/nm-amneziawg-dialog.ui:46
+msgid "_Cancel"
+msgstr "_Cancel"
+
+#: properties/nm-amneziawg-dialog.ui:60
+msgid "_Apply"
+msgstr "_Apply"
+
+#: properties/nm-amneziawg-dialog.ui:143
+msgid "Public Key:"
+msgstr "Public Key:"
+
+#: properties/nm-amneziawg-dialog.ui:154
+msgid "Base64-encoded 32-byte public key of the peer."
+msgstr "Base64-encoded 32-byte public key of the peer."
+
+#: properties/nm-amneziawg-dialog.ui:167
+msgid "Allowed IPs:"
+msgstr "Allowed IPs:"
+
+#: properties/nm-amneziawg-dialog.ui:178
+msgid ""
+"Comma-separated list of IP addresses and prefixes to route through the peer "
+"(e.g., 10.0.0.0/24, 0.0.0.0/0 for all IPv4)."
+msgstr ""
+"Comma-separated list of IP addresses and prefixes to route through the peer "
+"(e.g., 10.0.0.0/24, 0.0.0.0/0 for all IPv4)."
+
+#: properties/nm-amneziawg-dialog.ui:191
+msgid "Endpoint:"
+msgstr "Endpoint:"
+
+#: properties/nm-amneziawg-dialog.ui:202
+msgid "Host:port of the peer endpoint (e.g., vpn.example.com:51820)."
+msgstr "Host:port of the peer endpoint (e.g., vpn.example.com:51820)."
+
+#: properties/nm-amneziawg-dialog.ui:215
+msgid "Preshared Key:"
+msgstr "Preshared Key:"
+
+#: properties/nm-amneziawg-dialog.ui:226
+msgid "Optional base64-encoded 32-byte preshared key for extra security."
+msgstr "Optional base64-encoded 32-byte preshared key for extra security."
+
+#: properties/nm-amneziawg-dialog.ui:237
+msgid "Show preshared key"
+msgstr "Show preshared key"
+
+#: properties/nm-amneziawg-dialog.ui:254
+msgid "Persistent Keepalive:"
+msgstr "Persistent Keepalive:"
+
+#: properties/nm-amneziawg-dialog.ui:265
+msgid ""
+"Seconds between persistent keepalive packets, as a number or range (e.g. 25 "
+"or 25-35). Empty or 0 disables it. Ranges need AWG 3.1."
+msgstr ""
+"Seconds between persistent keepalive packets, as a number or range (e.g. 25 "
+"or 25-35). Empty or 0 disables it. Ranges need AWG 3.1."
+
+#: properties/nm-amneziawg-dialog.ui:277
+msgid "_Advanced Security"
+msgstr "_Advanced Security"
+
+#: properties/nm-amneziawg-dialog.ui:281
+msgid ""
+"Enable advanced security features for this peer (junk packets, headers, "
+"etc.)."
+msgstr ""
+"Enable advanced security features for this peer (junk packets, headers, "
+"etc.)."
+
+#: properties/nm-amneziawg-dialog.ui:357
+msgid "Interface"
+msgstr "Interface"
+
+#: properties/nm-amneziawg-dialog.ui:377
+msgid "Private Key:"
+msgstr "Private Key:"
+
+#: properties/nm-amneziawg-dialog.ui:391
+msgid "Base64-encoded 32-byte private key for the interface."
+msgstr "Base64-encoded 32-byte private key for the interface."
+
+#: properties/nm-amneziawg-dialog.ui:402
+msgid "Show private key"
+msgstr "Show private key"
+
+#: properties/nm-amneziawg-dialog.ui:430
+msgid "Listen Port:"
+msgstr "Listen Port:"
+
+#: properties/nm-amneziawg-dialog.ui:444
+msgid "UDP port to listen on (0 = random port)."
+msgstr "UDP port to listen on (0 = random port)."
+
+#: properties/nm-amneziawg-dialog.ui:475
+msgid "MTU:"
+msgstr "MTU:"
+
+#: properties/nm-amneziawg-dialog.ui:489
+msgid "MTU of the interface (0 = auto-detect, typical values 1280-1500)."
+msgstr "MTU of the interface (0 = auto-detect, typical values 1280-1500)."
+
+#: properties/nm-amneziawg-dialog.ui:515
+msgid "FwMark:"
+msgstr "FwMark:"
+
+#: properties/nm-amneziawg-dialog.ui:529
+msgid ""
+"Firewall mark for the interface (optional, used for routing/firewall rules)."
+msgstr ""
+"Firewall mark for the interface (optional, used for routing/firewall rules)."
+
+#: properties/nm-amneziawg-dialog.ui:591
+msgid "Jc:"
+msgstr "Jc:"
+
+#: properties/nm-amneziawg-dialog.ui:605
+msgid "Junk packet count - number of random junk sizes to use."
+msgstr "Junk packet count - number of random junk sizes to use."
+
+#: properties/nm-amneziawg-dialog.ui:636
+msgid "JMax:"
+msgstr "JMax:"
+
+#: properties/nm-amneziawg-dialog.ui:650
+msgid "Maximum junk packet size in bytes."
+msgstr "Maximum junk packet size in bytes."
+
+#: properties/nm-amneziawg-dialog.ui:677
+msgid "JMin:"
+msgstr "JMin:"
+
+#: properties/nm-amneziawg-dialog.ui:691
+msgid "Minimum junk packet size in bytes."
+msgstr "Minimum junk packet size in bytes."
+
+#: properties/nm-amneziawg-dialog.ui:722
+msgid "Junk Packets"
+msgstr "Junk Packets"
+
+#: properties/nm-amneziawg-dialog.ui:761
+msgid "S1:"
+msgstr "S1:"
+
+#: properties/nm-amneziawg-dialog.ui:775
+msgid "First noise packet size."
+msgstr "First noise packet size."
+
+#: properties/nm-amneziawg-dialog.ui:801
+msgid "S2:"
+msgstr "S2:"
+
+#: properties/nm-amneziawg-dialog.ui:815
+msgid "Second noise packet size."
+msgstr "Second noise packet size."
+
+#: properties/nm-amneziawg-dialog.ui:841
+msgid "S3:"
+msgstr "S3:"
+
+#: properties/nm-amneziawg-dialog.ui:855
+msgid "Cookie reply packet junk size (max 65479)."
+msgstr "Cookie reply packet junk size (max 65479)."
+
+#: properties/nm-amneziawg-dialog.ui:881
+msgid "S4:"
+msgstr "S4:"
+
+#: properties/nm-amneziawg-dialog.ui:895
+msgid "Transport packet junk size (max 65503)."
+msgstr "Transport packet junk size (max 65503)."
+
+#: properties/nm-amneziawg-dialog.ui:918
+#, fuzzy
+msgid "Noise Packet Sizes"
+msgstr "First noise packet size."
+
+#: properties/nm-amneziawg-dialog.ui:961
+msgid "H1:"
+msgstr "H1:"
+
+#: properties/nm-amneziawg-dialog.ui:975
+msgid ""
+"First handshake packet magic header. Format: single number (e.g., 1) or "
+"range (e.g., 100-200). H1-H4 ranges must not overlap."
+msgstr ""
+"First handshake packet magic header. Format: single number (e.g., 1) or "
+"range (e.g., 100-200). H1-H4 ranges must not overlap."
+
+#: properties/nm-amneziawg-dialog.ui:1000
+msgid "H2:"
+msgstr "H2:"
+
+#: properties/nm-amneziawg-dialog.ui:1014
+msgid ""
+"Second handshake packet magic header. Format: single number (e.g., 2) or "
+"range (e.g., 100-200). H1-H4 ranges must not overlap."
+msgstr ""
+"Second handshake packet magic header. Format: single number (e.g., 2) or "
+"range (e.g., 100-200). H1-H4 ranges must not overlap."
+
+#: properties/nm-amneziawg-dialog.ui:1051
+msgid "H3:"
+msgstr "H3:"
+
+#: properties/nm-amneziawg-dialog.ui:1065
+msgid ""
+"Third handshake packet magic header. Format: single number (e.g., 3) or "
+"range (e.g., 100-200). H1-H4 ranges must not overlap."
+msgstr ""
+"Third handshake packet magic header. Format: single number (e.g., 3) or "
+"range (e.g., 100-200). H1-H4 ranges must not overlap."
+
+#: properties/nm-amneziawg-dialog.ui:1090
+msgid "H4:"
+msgstr "H4:"
+
+#: properties/nm-amneziawg-dialog.ui:1104
+msgid ""
+"Fourth handshake packet magic header. Format: single number (e.g., 4) or "
+"range (e.g., 100-200). H1-H4 ranges must not overlap."
+msgstr ""
+"Fourth handshake packet magic header. Format: single number (e.g., 4) or "
+"range (e.g., 100-200). H1-H4 ranges must not overlap."
+
+#: properties/nm-amneziawg-dialog.ui:1133
+msgid "Magic Headers"
+msgstr "Magic Headers"
+
+#: properties/nm-amneziawg-dialog.ui:1170
+msgid "I1:"
+msgstr "I1:"
+
+#: properties/nm-amneziawg-dialog.ui:1184
+msgid ""
+"First init packet content (CPS format). Tags: &lt;r N&gt; (random bytes), "
+"&lt;rc N&gt; (random ASCII), &lt;rd N&gt; (random digits), &lt;c&gt; "
+"(counter), &lt;t&gt; (timestamp), &lt;b 0xHEX&gt; (static bytes). Example: "
+"&lt;r 16&gt;&lt;c&gt;&lt;t&gt;&lt;b 0xDEADBEEF&gt;"
+msgstr ""
+
+#: properties/nm-amneziawg-dialog.ui:1209
+msgid "I2:"
+msgstr "I2:"
+
+#: properties/nm-amneziawg-dialog.ui:1223
+msgid ""
+"Second init packet content (CPS format). Tags: &lt;r N&gt; (random bytes), "
+"&lt;rc N&gt; (random ASCII), &lt;rd N&gt; (random digits), &lt;c&gt; "
+"(counter), &lt;t&gt; (timestamp), &lt;b 0xHEX&gt; (static bytes). Example: "
+"&lt;rc 10&gt;&lt;t&gt;"
+msgstr ""
+
+#: properties/nm-amneziawg-dialog.ui:1248
+msgid "I3:"
+msgstr "I3:"
+
+#: properties/nm-amneziawg-dialog.ui:1262
+msgid ""
+"Third init packet content (CPS format). Tags: &lt;r N&gt; (random bytes), "
+"&lt;rc N&gt; (random ASCII), &lt;rd N&gt; (random digits), &lt;c&gt; "
+"(counter), &lt;t&gt; (timestamp), &lt;b 0xHEX&gt; (static bytes). Example: "
+"&lt;b 0xDEADBEEF&gt;"
+msgstr ""
+
+#: properties/nm-amneziawg-dialog.ui:1287
+msgid "I4:"
+msgstr "I4:"
+
+#: properties/nm-amneziawg-dialog.ui:1301
+msgid ""
+"Fourth init packet content (CPS format). Tags: &lt;r N&gt; (random bytes), "
+"&lt;rc N&gt; (random ASCII), &lt;rd N&gt; (random digits), &lt;c&gt; "
+"(counter), &lt;t&gt; (timestamp), &lt;b 0xHEX&gt; (static bytes). Example: "
+"&lt;r 16&gt;&lt;t&gt;"
+msgstr ""
+
+#: properties/nm-amneziawg-dialog.ui:1326
+msgid "I5:"
+msgstr "I5:"
+
+#: properties/nm-amneziawg-dialog.ui:1340
+msgid ""
+"Fifth init packet content (CPS format). Tags: &lt;r N&gt; (random bytes), "
+"&lt;rc N&gt; (random ASCII), &lt;rd N&gt; (random digits), &lt;c&gt; "
+"(counter), &lt;t&gt; (timestamp), &lt;b 0xHEX&gt; (static bytes). Example: "
+"&lt;b 0xAABBCCDD&gt;&lt;rc 5&gt;&lt;rd 3&gt;&lt;c&gt;"
+msgstr ""
+
+#: properties/nm-amneziawg-dialog.ui:1362
+msgid "Init Packet Content"
+msgstr "Init Packet Content"
+
+#: properties/nm-amneziawg-dialog.ui:1381
+msgid "AmneziaWG Obfuscation"
+msgstr "AmneziaWG Obfuscation"
+
+#: properties/nm-amneziawg-dialog.ui:1411
+msgid "Peers"
+msgstr "Peers"
+
+#: properties/nm-amneziawg-dialog.ui:1430
+msgid "Add"
+msgstr "Add"
+
+#: properties/nm-amneziawg-dialog.ui:1443
+msgid "Edit"
+msgstr "Edit"
+
+#: properties/nm-amneziawg-dialog.ui:1457
+msgid "Remove"
+msgstr "Remove"
