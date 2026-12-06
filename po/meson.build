@@ -3,5 +3,6 @@ i18n = import('i18n')
 # network-manager-amneziawg-update-po (merge it into the .po files).
 i18n.gettext(gettext_package,
   preset: 'glib',
+  languages: ['ru'],
   args: ['--add-comments=TRANSLATORS:', '--package-version=' + meson.project_version()],
 )

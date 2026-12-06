@@ -1,0 +1,244 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: network-manager-amneziawg 0.4.0\n"
+"Report-Msgid-Bugs-To: https://github.com/bieskholodov/network-manager-amneziawg/issues\n"
+"POT-Creation-Date: 2026-12-06 00:00+0000\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+msgid "_Private Key"
+msgstr "_Закрытый ключ"
+
+msgid "The 256 bit private key in base64 encoding"
+msgstr "Закрытый ключ длиной 256 бит в кодировке Base64"
+
+msgid "_Address"
+msgstr "_Адрес"
+
+msgid "IPv4 and/or IPv6 addresses of this device with prefix length, separated by commas"
+msgstr "Адреса IPv4 и/или IPv6 этого устройства с длиной префикса, разделённые запятыми"
+
+msgid "_DNS"
+msgstr "_DNS"
+
+msgid "DNS servers and search domains, separated by commas"
+msgstr "DNS-серверы и домены поиска, разделённые запятыми"
+
+msgid "_Listen Port"
+msgstr "Порт _прослушивания"
+
+msgid "A port to listen on. If set to 'automatic', the port will be chosen randomly when the interface comes up."
+msgstr "Порт для прослушивания. Если выбрано «автоматически», порт будет выбран случайным образом при запуске интерфейса."
+
+msgid "automatic"
+msgstr "автоматически"
+
+msgid "_MTU"
+msgstr "_MTU"
+
+msgid "bytes"
+msgstr "байт"
+
+msgid "_Endpoint"
+msgstr "_Конечная точка"
+
+msgid "An endpoint IP or hostname, followed by a colon, and then a port number."
+msgstr "IP-адрес или имя узла конечной точки, затем двоеточие и номер порта."
+
+msgid "_Public key"
+msgstr "_Открытый ключ"
+
+msgid "The server's 256 bit public key in base64 encoding"
+msgstr "Открытый ключ сервера длиной 256 бит в кодировке Base64"
+
+msgid "P_re-shared key"
+msgstr "Предварительно _согласованный ключ"
+
+msgid "A base64 preshared key. Optional, and may be omitted. Adds an additional layer of symmetric-key cryptography."
+msgstr "Предварительно согласованный ключ в кодировке Base64. Необязателен. Добавляет дополнительный уровень симметричного шифрования."
+
+msgid "Allowed _IP addresses"
+msgstr "Разрешённые _IP-адреса"
+
+msgid "Traffic to these networks is sent through the tunnel. 0.0.0.0/0, ::/0 sends all traffic."
+msgstr "Трафик к этим сетям направляется через туннель. Значения 0.0.0.0/0 и ::/0 направляют через туннель весь трафик."
+
+msgid "P_ersistent keepalive"
+msgstr "_Постоянная проверка соединения"
+
+msgid "How often to send an empty packet to keep the connection alive behind NAT"
+msgstr "Как часто отправлять пустой пакет, чтобы поддерживать соединение за NAT"
+
+msgid "off"
+msgstr "выключено"
+
+msgid "seconds"
+msgstr "с"
+
+msgid "Junk packet count"
+msgstr "Количество мусорных пакетов"
+
+msgid "Number of junk packets sent before the handshake"
+msgstr "Количество мусорных пакетов, отправляемых перед рукопожатием"
+
+msgid "Junk packet min size"
+msgstr "Минимальный размер мусорного пакета"
+
+msgid "Junk packet max size"
+msgstr "Максимальный размер мусорного пакета"
+
+msgid "Init packet padding"
+msgstr "Заполнение пакета инициации"
+
+msgid "Random bytes added to the handshake initiation packet"
+msgstr "Случайные байты, добавляемые к пакету инициации рукопожатия"
+
+msgid "Response packet padding"
+msgstr "Заполнение пакета ответа"
+
+msgid "Random bytes added to the handshake response packet"
+msgstr "Случайные байты, добавляемые к пакету ответа рукопожатия"
+
+msgid "Cookie packet padding"
+msgstr "Заполнение пакета Cookie"
+
+msgid "Random bytes added to the cookie reply packet"
+msgstr "Случайные байты, добавляемые к пакету ответа Cookie"
+
+msgid "Transport packet padding"
+msgstr "Заполнение транспортного пакета"
+
+msgid "Random bytes added to every data packet"
+msgstr "Случайные байты, добавляемые к каждому пакету данных"
+
+msgid "Init packet header"
+msgstr "Заголовок пакета инициации"
+
+msgid "Message type of the handshake initiation packet: a number or a range"
+msgstr "Тип сообщения в пакете инициации рукопожатия: число или диапазон"
+
+msgid "Response packet header"
+msgstr "Заголовок пакета ответа"
+
+msgid "Message type of the handshake response packet: a number or a range"
+msgstr "Тип сообщения в пакете ответа рукопожатия: число или диапазон"
+
+msgid "Cookie packet header"
+msgstr "Заголовок пакета Cookie"
+
+msgid "Message type of the cookie reply packet: a number or a range"
+msgstr "Тип сообщения в пакете ответа Cookie: число или диапазон"
+
+msgid "Transport packet header"
+msgstr "Заголовок транспортного пакета"
+
+msgid "Message type of data packets: a number or a range"
+msgstr "Тип сообщения в пакетах данных: число или диапазон"
+
+msgid "Signature packet 1"
+msgstr "Пакет сигнатуры 1"
+
+msgid "Packet sent before the handshake to imitate another protocol, e.g. <b 0x…><r 16>"
+msgstr "Пакет, отправляемый перед рукопожатием для имитации другого протокола, например <b 0x…><r 16>"
+
+msgid "Signature packet 2"
+msgstr "Пакет сигнатуры 2"
+
+msgid "Signature packet 3"
+msgstr "Пакет сигнатуры 3"
+
+msgid "Signature packet 4"
+msgstr "Пакет сигнатуры 4"
+
+msgid "Signature packet 5"
+msgstr "Пакет сигнатуры 5"
+
+msgid "Show/hide private key"
+msgstr "Показать/скрыть закрытый ключ"
+
+msgid "Show/hide pre-shared key"
+msgstr "Показать/скрыть предварительно согласованный ключ"
+
+msgid "“%s” is required"
+msgstr "Поле «%s» обязательно для заполнения"
+
+msgid "“%s” is invalid"
+msgstr "Недопустимое значение поля «%s»"
+
+msgid "Add a peer: the server to connect to"
+msgstr "Добавьте узел — сервер, к которому нужно подключиться"
+
+msgid "These parameters must match the server. They are taken from the AmneziaWG configuration file; change them only if you know the server settings."
+msgstr "Эти параметры должны совпадать с настройками сервера. Они берутся из файла конфигурации AmneziaWG; изменяйте их, только если знаете настройки сервера."
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Obfuscation"
+msgstr "Обфускация"
+
+msgid "Unsaved peer"
+msgstr "Несохранённый узел"
+
+msgid "Only one peer is supported"
+msgstr "Поддерживается только один узел"
+
+msgid "Add peer"
+msgstr "Добавить узел"
+
+msgid "_Apply"
+msgstr "_Применить"
+
+msgid "_Peers"
+msgstr "_Узлы"
+
+msgid "No peers set up"
+msgstr "Узлы не настроены"
+
+msgid "Options…"
+msgstr "Параметры…"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "<b> needs bytes in hex after “0x”, for example <b 0x1a2b>"
+msgstr "После «0x» у <b> должны быть байты в шестнадцатеричном формате, например <b 0x1a2b>"
+
+msgid "<b> needs an even number of hex digits, two per byte"
+msgstr "У <b> должно быть чётное количество шестнадцатеричных цифр — по две на байт"
+
+msgid "<%s> takes no value, write just <%s>"
+msgstr "Тег <%s> не принимает значение; укажите только <%s>"
+
+msgid "<%s> needs a length in bytes, for example <%s 16>"
+msgstr "Для тега <%s> требуется длина в байтах, например <%s 16>"
+
+msgid "unknown tag <%s>; supported: <b 0x…>, <r N>, <rc N>, <rd N>, <c>, <t>"
+msgstr "Неизвестный тег <%s>; поддерживаются: <b 0x…>, <r N>, <rc N>, <rd N>, <c>, <t>"
+
+msgid "must be a 32-byte key in base64, as made by “awg genkey”"
+msgstr "Должен быть ключ длиной 32 байта в Base64, созданный командой «awg genkey»"
+
+msgid "“%s” is not an IP address with an optional prefix, such as 10.8.1.2/32"
+msgstr "«%s» не является IP-адресом с необязательным префиксом, например 10.8.1.2/32"
+
+msgid "must be host:port, such as vpn.example.com:51820 or [2001:db8::1]:51820"
+msgstr "Укажите узел и порт, например vpn.example.com:51820 или [2001:db8::1]:51820"
+
+msgid "must be a whole number from %u to %u"
+msgstr "Должно быть целое число от %u до %u"
+
+msgid "an IPv4 address is needed: AllowedIPs has IPv4 networks"
+msgstr "Требуется IPv4-адрес: в AllowedIPs указаны сети IPv4"
+
+msgid "invalid %s: %s"
+msgstr "Недопустимое значение %s: %s"
+
+msgid "%s is missing"
+msgstr "Отсутствует параметр %s"
+
