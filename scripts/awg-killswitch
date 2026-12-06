@@ -41,7 +41,6 @@ table $FAMILY $TABLE {
   chain $CHAIN {
     type filter hook output priority -150; policy drop;
     oifname "lo" accept
-    ct state established,related accept
     oifname "$tunnel" accept
     $family_expr daddr $endpoint $proto dport $port accept
   }
