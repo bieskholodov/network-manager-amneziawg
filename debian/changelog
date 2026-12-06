@@ -1,9 +1,9 @@
-network-manager-amneziawg (0.4.1-1) UNRELEASED; urgency=medium
+network-manager-amneziawg (0.4.2-1) UNRELEASED; urgency=medium
 
-  * Make runtime requirements explicit so the VPN plugin, editor, AmneziaWG
-    tools, and kernel-module package are installed together.
-  * Remove the unnecessary nftables dependency; do not enable a Kill Switch.
-  * Publish only the installable binary package as the CI artifact, excluding
-    the separate debug-symbol package.
+  * Bundle AmneziaWG userspace tools and DKMS kernel-module sources in the
+    main installable package, removing the need to install separate AmneziaWG
+    packages.
+  * Keep kernel headers as a host-kernel requirement for DKMS.
+  * Do not enable or install a Kill Switch.
 
- -- Project Maintainers <maintainers@example.invalid>  Sun, 06 Dec 2026 20:00:00 +0000
+ -- Project Maintainers <maintainers@example.invalid>  Sun, 06 Dec 2026 20:45:00 +0000
