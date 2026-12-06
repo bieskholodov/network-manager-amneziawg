@@ -48,7 +48,21 @@ box_append (GtkWidget *box, GtkWidget *child)
 static inline void
 label_set_wrap (GtkWidget *label, gboolean wrap)
 {
+#if GTK_CHECK_VERSION(4, 0, 0)
 	gtk_label_set_wrap (GTK_LABEL (label), wrap);
+#else
+	gtk_label_set_line_wrap (GTK_LABEL (label), wrap);
+#endif
+}
+
+static inline void
+list_box_append (GtkWidget *list, GtkWidget *row)
+{
+#if GTK_CHECK_VERSION(4, 0, 0)
+	gtk_list_box_append (GTK_LIST_BOX (list), row);
+#else
+	gtk_container_add (GTK_CONTAINER (list), row);
+#endif
 }
 
 static inline void
