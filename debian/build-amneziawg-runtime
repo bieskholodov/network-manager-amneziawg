@@ -3,6 +3,8 @@
 set -eu
 
 dest=${1:?usage: build-amneziawg-runtime DESTDIR}
+mkdir -p "$dest"
+dest="$(cd "$dest" && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT HUP INT TERM
 
@@ -26,6 +28,7 @@ install -D -m 0644 "$work/tools/COPYING" \
   "$dest/usr/share/doc/network-manager-amneziawg/copyright-amneziawg-tools"
 
 # Stage DKMS sources. The upstream DKMS module version is 1.0.0.
+# Use an absolute DESTDIR because make changes into the upstream source tree.
 make -C "$work/module/src" dkms-install \
   DESTDIR="$dest" DKMSDIR=/usr/src/amneziawg-1.0.0
 install -D -m 0644 "$work/module/COPYING" \
