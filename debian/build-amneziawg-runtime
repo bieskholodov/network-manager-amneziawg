@@ -1,0 +1,32 @@
+#!/bin/sh
+# Build and stage pinned AmneziaWG tools and DKMS module sources.
+set -eu
+
+dest=${1:?usage: build-amneziawg-runtime DESTDIR}
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+
+tools_commit=ee0f0a9aa34ff0a0da4b3433b9512781cfe02843
+module_commit=63ed35de3d3f135b17e8eae0b84949e7700303be
+
+mkdir -p "$work/tools" "$work/module"
+curl --fail --location --silent --show-error \
+  "https://codeload.github.com/amnezia-vpn/amneziawg-tools/tar.gz/$tools_commit" \
+  | tar -xz --strip-components=1 -C "$work/tools"
+curl --fail --location --silent --show-error \
+  "https://codeload.github.com/amnezia-vpn/amneziawg-linux-kernel-module/tar.gz/$module_commit" \
+  | tar -xz --strip-components=1 -C "$work/module"
+
+# Build only userspace tools. NetworkManager owns tunnel lifecycle; do not
+# install AmneziaWG's standalone systemd template service.
+make -C "$work/tools/src" -j"$(getconf _NPROCESSORS_ONLN)"
+install -D -m 0755 "$work/tools/src/wg" "$dest/usr/bin/awg"
+install -D -m 0755 "$work/tools/src/wg-quick/linux.bash" "$dest/usr/bin/awg-quick"
+install -D -m 0644 "$work/tools/COPYING" \
+  "$dest/usr/share/doc/network-manager-amneziawg/copyright-amneziawg-tools"
+
+# Stage DKMS sources. The upstream DKMS module version is 1.0.0.
+make -C "$work/module/src" dkms-install \
+  DESTDIR="$dest" DKMSDIR=/usr/src/amneziawg-1.0.0
+install -D -m 0644 "$work/module/COPYING" \
+  "$dest/usr/share/doc/network-manager-amneziawg/copyright-amneziawg-kernel-module"
