@@ -24,25 +24,42 @@ case "${1:-}" in
     [ "$port" -ge 1 ] && [ "$port" -le 65535 ] || die "port out of range"
     case "$proto" in udp|tcp) ;; *) die "protocol must be udp or tcp";; esac
     case "$tunnel" in *[!a-zA-Z0-9_.:-]*|'') die "invalid tunnel interface";; esac
-    # Validate the address with Python's standard library before touching firewall state.
     python3 - "$endpoint" <<'PY'
 import ipaddress, sys
-try: ipaddress.ip_address(sys.argv[1])
-except ValueError: sys.exit("invalid IP address")
+try:
+    ipaddress.ip_address(sys.argv[1])
+except ValueError:
+    sys.exit("invalid IP address")
 PY
-    # Build a dedicated table atomically: existing unrelated nftables tables remain untouched.
-    nft delete table "$FAMILY" "$TABLE" 2>/dev/null || true
-    nft -f - <<EOF
+    family_expr=ip
+    [ "$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_address(sys.argv[1]).version)' "$endpoint")" = 4 ] || family_expr=ip6
+    # Replace the dedicated table in one nft transaction to avoid a policy gap.
+    if nft list table "$FAMILY" "$TABLE" >/dev/null 2>&1; then
+      nft -f - <<EOF
+delete table $FAMILY $TABLE
 table $FAMILY $TABLE {
   chain $CHAIN {
     type filter hook output priority -150; policy drop;
     oifname "lo" accept
     ct state established,related accept
     oifname "$tunnel" accept
-    $([ "$(python3 -c 'import ipaddress,sys; print(ipaddress.ip_address(sys.argv[1]).version)' "$endpoint")" = 4 ] && printf 'ip daddr' || printf 'ip6 daddr') $endpoint $proto dport $port accept
+    $family_expr daddr $endpoint $proto dport $port accept
   }
 }
 EOF
+    else
+      nft -f - <<EOF
+table $FAMILY $TABLE {
+  chain $CHAIN {
+    type filter hook output priority -150; policy drop;
+    oifname "lo" accept
+    ct state established,related accept
+    oifname "$tunnel" accept
+    $family_expr daddr $endpoint $proto dport $port accept
+  }
+}
+EOF
+    fi
     echo "Kill switch enabled. Only loopback, established traffic, $tunnel and VPN endpoint $endpoint:$port/$proto are allowed."
     ;;
   disable)
