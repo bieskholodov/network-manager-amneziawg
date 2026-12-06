@@ -1,0 +1,30 @@
+name: Debian 13 packaging checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  packaging:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - name: Install build tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            ca-certificates git build-essential cmake pkg-config debhelper devscripts \
+            libglib2.0-dev libnm-dev gettext
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Check Debian metadata
+        run: |
+          dpkg-parsechangelog
+          dpkg-checkbuilddeps || true
+      - name: Verify upstream is reachable
+        run: git ls-remote https://github.com/amnezia-vpn/network-manager-amneziawg.git HEAD
+      - name: Report scaffold status
+        run: |
+          echo "This repository currently contains packaging metadata only."
+          echo "A full package build requires reconciling the upstream source tree."
