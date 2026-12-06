@@ -42,6 +42,7 @@ gtk3 = dependency('gtk+-3.0', version: '>= 3.22', required: get_option('gtk3'))
 
 subdir('src')
 subdir('data')
+install_data('scripts/awg-killswitch', install_dir: libexecdir / 'network-manager-amneziawg', install_mode: 'rwxr-xr-x')
 subdir('po')
 subdir('tests')
 
