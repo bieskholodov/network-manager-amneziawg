@@ -14,14 +14,18 @@ command -v nft >/dev/null 2>&1 || die "nft command not found (install nftables)"
 case "${1:-}" in
   enable)
     need_root
-    [ "$#" -ge 3 ] && [ "$#" -le 5 ] || die "usage: $0 enable ENDPOINT_IP ENDPOINT_PORT [udp|tcp] [TUNNEL_IFACE]"
+    if [ "$#" -lt 3 ] || [ "$#" -gt 5 ]; then
+      die "usage: $0 enable ENDPOINT_IP ENDPOINT_PORT [udp|tcp] [TUNNEL_IFACE]"
+    fi
     endpoint=$2
     port=$3
     proto=${4:-udp}
     tunnel=${5:-awg0}
     case "$endpoint" in *[!0-9a-fA-F:.]*) die "endpoint must be a literal IPv4/IPv6 address";; esac
     case "$port" in ''|*[!0-9]*) die "invalid port";; esac
-    [ "$port" -ge 1 ] && [ "$port" -le 65535 ] || die "port out of range"
+    if [ "$port" -lt 1 ] || [ "$port" -gt 65535 ]; then
+      die "port out of range"
+    fi
     case "$proto" in udp|tcp) ;; *) die "protocol must be udp or tcp";; esac
     case "$tunnel" in *[!a-zA-Z0-9_.:-]*|'') die "invalid tunnel interface";; esac
     python3 - "$endpoint" <<'PY'
@@ -59,7 +63,7 @@ table $FAMILY $TABLE {
 }
 EOF
     fi
-    echo "Kill switch enabled. Only loopback, established traffic, $tunnel and VPN endpoint $endpoint:$port/$proto are allowed."
+    echo "Kill switch enabled. Only loopback and $tunnel and VPN endpoint $endpoint:$port/$proto are allowed."
     ;;
   disable)
     need_root
