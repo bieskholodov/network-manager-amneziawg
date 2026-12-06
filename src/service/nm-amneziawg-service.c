@@ -234,7 +234,14 @@ real_connect (NMVpnServicePlugin *base, NMConnection *connection, GError **error
 		return FALSE;
 	}
 
-	g_message ("created %s, endpoint %s", self->ifname, endpoint_ip);
+	/* Install fail-closed rules before publishing routes to NetworkManager. */
+	if (!run_killswitch (TRUE, &gw, self->ifname, error)) {
+		reset_state (self);
+		return FALSE;
+	}
+	self->killswitch_active = TRUE;
+
+	g_message ("created %s, endpoint %s (Kill Switch active)", self->ifname, endpoint_ip);
 	/* Report config after the Connect() D-Bus call has returned. */
 	self->idle_id = g_idle_add (send_config_idle, self);
 	return TRUE;
@@ -254,10 +261,19 @@ real_disconnect (NMVpnServicePlugin *base, GError **error)
 {
 	NMAwgPlugin *self = (NMAwgPlugin *) base;
 
+	gboolean ok = TRUE;
+
 	if (self->ifname)
 		g_message ("removing %s", self->ifname);
+	/* Intentional disconnect removes the firewall policy. If that fails,
+	 * report the error and leave the policy in place (fail closed). */
+	if (self->killswitch_active) {
+		ok = run_killswitch (FALSE, NULL, NULL, error);
+		if (ok)
+			self->killswitch_active = FALSE;
+	}
 	reset_state (self);
-	return TRUE;
+	return ok;
 }
 
 static void
