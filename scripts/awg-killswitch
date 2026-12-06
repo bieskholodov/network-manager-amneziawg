@@ -30,7 +30,6 @@ table inet $TABLE {
     type filter hook output priority -150; policy drop;
     oifname "lo" accept
     oifname "$tunnel" accept
-    ct state established,related accept
     $family daddr $endpoint $proto dport $port accept
   }
 }
